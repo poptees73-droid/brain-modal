@@ -44,6 +44,9 @@ interface ShowMacModalPayload {
 
 interface WalletSelectionModalProps extends WalletConnectModalProps {
     userId?: string;
+    installedWalletTypes?: WalletType[];
+    onRainbowConnect?: () => void;
+    onWalletConnect?: () => void;
 }
 declare const WalletSelectionModal: React.FC<WalletSelectionModalProps>;
 
