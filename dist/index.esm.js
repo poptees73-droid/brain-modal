@@ -242,14 +242,14 @@ function resolveAssetUrl(assetImport) {
 // Wallet logo assets (for selection modal)
 const ASSET_PATHS = {
     // Logo assets
-    metamaskLogo: 'menu/metamask_logo.svg',
-    phantomLogo: 'menu/phantom_logo.svg',
-    rabbyLogo: 'menu/rabyy_logo.svg',
-    coinbaseLogo: 'menu/coinbase_logo.svg',
-    bitgetLogo: 'menu/bitget_logo.png',
-    tronlinkLogo: 'menu/tronlink_logo.jpeg',
-    solflareLogo: 'menu/solflare_logo.png',
-    okxLogo: 'menu/okx_logo.png',
+    metamaskLogo: 'menu/metamask.svg',
+    phantomLogo: 'menu/phantom.svg',
+    rabbyLogo: 'menu/rabby.svg',
+    coinbaseLogo: 'menu/coinbase.svg',
+    bitgetLogo: 'menu/bitget.png',
+    tronlinkLogo: 'menu/tronlink.jpeg',
+    solflareLogo: 'menu/solflare.png',
+    okxLogo: 'menu/okx.png',
     // Wallet-specific assets
     metamaskFox: 'v1/images/logo/metamask-fox.png',
     metamaskFoxRiv: 'v1/static/media/fox_appear.9dea054e4b9b49cb4fad.riv',
