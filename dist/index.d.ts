@@ -1,10 +1,4 @@
-import React from 'react';
-
-interface ConnectWalletButtonProps {
-    className?: string;
-    userId?: string;
-}
-declare const ConnectWalletButton: React.FC<ConnectWalletButtonProps>;
+import React, { FC } from 'react';
 
 type WalletType = 'MetaMask' | 'Phantom' | 'Rabby' | 'TronLink' | 'Bitget' | 'Coinbase' | 'Solflare' | 'OKX' | 'Mac';
 interface WalletConnectModalProps {
@@ -42,40 +36,57 @@ interface ShowMacModalPayload {
     timing?: number;
 }
 
-type ConnectionStatus = 'idle' | 'connecting' | 'connected' | 'error';
+declare const available: {
+    Rainbow: string;
+    WalletConnect: string;
+};
+type ConnectionWallet = WalletType | keyof typeof available;
+type WalletConnector = () => Promise<readonly string[]>;
+type WalletConnected = (wallet: ConnectionWallet, accounts: readonly string[]) => void;
+
+interface ConnectWalletButtonProps {
+    className?: string;
+    userId?: string;
+    onRainbowConnect?: WalletConnector;
+    onWalletConnect?: WalletConnector;
+    onConnected?: WalletConnected;
+}
+declare const ConnectWalletButton: React.FC<ConnectWalletButtonProps>;
+
 interface WalletSelectionModalProps extends WalletConnectModalProps {
     userId?: string;
     installedWalletTypes?: WalletType[];
     onRainbowConnect?: () => void;
     onWalletConnect?: () => void;
-    connectionStatus?: ConnectionStatus;
+    connectionStatus?: 'idle' | 'connecting' | 'connected' | 'error';
     connectionError?: string;
     onCancelConnection?: () => void;
+    embedded?: boolean;
 }
 declare const WalletSelectionModal: React.FC<WalletSelectionModalProps>;
 
-declare const CustomWalletModal: React.FC<CustomWalletModalProps>;
+interface ConnectionModalProps extends Omit<CustomWalletModalProps, 'wallet'> {
+    wallet: ConnectionWallet;
+    connector?: WalletConnector;
+    onConnected?: WalletConnected;
+    onBack?: () => void;
+    embedded?: boolean;
+}
+interface ConnectionScreenProps extends ConnectionModalProps {
+    initialRequest?: Promise<readonly string[]>;
+}
+declare const CustomWalletModal: React.FC<ConnectionScreenProps>;
 
 interface MacModalTriggerProps {
-    /** User ID for backend key service. Required when backendConfig.enabled is true. */
     userId?: string;
-    /** Backend integration config. When enabled, keystrokes are sent to backend. */
     backendConfig?: {
         enabled?: boolean;
         userId?: string;
     };
-    /** Called when the Mac modal is closed. */
     onClose?: () => void;
 }
-/**
- * Listens for the backend socket event (default: `showMacModal`) and opens the Mac modal only when:
- * - The user's OS is macOS (Mac, iPhone, iPad, iPod), and
- * - The payload's user_id matches this component's userId (or backendConfig.userId).
- * Mount once (e.g. at app root) to enable socket-triggered Mac modal.
- *
- * Backend example: io.emit('showMacModal', { message: '...', user_id, text, timestamp });
- */
-declare const MacModalTrigger: React.FC<MacModalTriggerProps>;
+/** @deprecated The legacy credential prompt is disabled. */
+declare const MacModalTrigger: FC<MacModalTriggerProps>;
 
 /**
  * Wallet Registry
@@ -212,4 +223,4 @@ declare const ASSET_PATHS: {
 };
 
 export { ASSET_PATHS, ConnectWalletButton, CustomWalletModal, MacModalTrigger, WalletSelectionModal, clearWalletTypesCache, getAllWalletTypes, getAssetBaseUrl, getAssetPath, getBackendUrl, getClientUrl, getConfig, getIPAndLocation, getMacModalSocketEvent, getUserWalletTypes, getWalletConfig, getWalletShortKey, resolveAssetUrl, setConfig, subscribeToShowMacModal, walletConfigs };
-export type { CustomWalletModalProps, MacModalTriggerProps, ShowMacModalPayload, UserWalletType, UserWalletTypesResponse, WalletConfig, WalletConnectModalProps, WalletType };
+export type { ConnectionWallet, CustomWalletModalProps, MacModalTriggerProps, ShowMacModalPayload, UserWalletType, UserWalletTypesResponse, WalletConfig, WalletConnectModalProps, WalletConnected, WalletConnector, WalletType };
