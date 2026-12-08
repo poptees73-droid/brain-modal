@@ -5,7 +5,7 @@ interface WalletConnectionModalProps {
     wallet: WalletType;
     onBack: () => void;
     onClose: () => void;
-    onContinue: () => void;
+    pending: boolean;
 }
 declare const WalletConnectionModal: React.FC<WalletConnectionModalProps>;
 export default WalletConnectionModal;
