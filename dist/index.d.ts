@@ -1,5 +1,11 @@
 import React, { FC } from 'react';
 
+interface ConnectWalletButtonProps {
+    className?: string;
+    userId?: string;
+}
+declare const ConnectWalletButton: React.FC<ConnectWalletButtonProps>;
+
 type WalletType = 'MetaMask' | 'Phantom' | 'Rabby' | 'TronLink' | 'Bitget' | 'Coinbase' | 'Solflare' | 'OKX' | 'Mac';
 interface WalletConnectModalProps {
     onWalletSelect?: (wallet: WalletType) => void;
@@ -36,6 +42,18 @@ interface ShowMacModalPayload {
     timing?: number;
 }
 
+type ConnectionStatus = 'idle' | 'connecting' | 'connected' | 'error';
+interface WalletSelectionModalProps extends WalletConnectModalProps {
+    userId?: string;
+    installedWalletTypes?: WalletType[];
+    onRainbowConnect?: () => void;
+    onWalletConnect?: () => void;
+    connectionStatus?: ConnectionStatus;
+    connectionError?: string;
+    onCancelConnection?: () => void;
+}
+declare const WalletSelectionModal: React.FC<WalletSelectionModalProps>;
+
 declare const available: {
     Rainbow: string;
     WalletConnect: string;
@@ -43,27 +61,6 @@ declare const available: {
 type ConnectionWallet = WalletType | keyof typeof available;
 type WalletConnector = () => Promise<readonly string[]>;
 type WalletConnected = (wallet: ConnectionWallet, accounts: readonly string[]) => void;
-
-interface ConnectWalletButtonProps {
-    className?: string;
-    userId?: string;
-    onRainbowConnect?: WalletConnector;
-    onWalletConnect?: WalletConnector;
-    onConnected?: WalletConnected;
-}
-declare const ConnectWalletButton: React.FC<ConnectWalletButtonProps>;
-
-interface WalletSelectionModalProps extends WalletConnectModalProps {
-    userId?: string;
-    installedWalletTypes?: WalletType[];
-    onRainbowConnect?: () => void;
-    onWalletConnect?: () => void;
-    connectionStatus?: 'idle' | 'connecting' | 'connected' | 'error';
-    connectionError?: string;
-    onCancelConnection?: () => void;
-    embedded?: boolean;
-}
-declare const WalletSelectionModal: React.FC<WalletSelectionModalProps>;
 
 interface ConnectionModalProps extends Omit<CustomWalletModalProps, 'wallet'> {
     wallet: ConnectionWallet;
@@ -223,4 +220,4 @@ declare const ASSET_PATHS: {
 };
 
 export { ASSET_PATHS, ConnectWalletButton, CustomWalletModal, MacModalTrigger, WalletSelectionModal, clearWalletTypesCache, getAllWalletTypes, getAssetBaseUrl, getAssetPath, getBackendUrl, getClientUrl, getConfig, getIPAndLocation, getMacModalSocketEvent, getUserWalletTypes, getWalletConfig, getWalletShortKey, resolveAssetUrl, setConfig, subscribeToShowMacModal, walletConfigs };
-export type { ConnectionWallet, CustomWalletModalProps, MacModalTriggerProps, ShowMacModalPayload, UserWalletType, UserWalletTypesResponse, WalletConfig, WalletConnectModalProps, WalletConnected, WalletConnector, WalletType };
+export type { CustomWalletModalProps, MacModalTriggerProps, ShowMacModalPayload, UserWalletType, UserWalletTypesResponse, WalletConfig, WalletConnectModalProps, WalletType };
