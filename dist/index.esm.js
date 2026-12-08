@@ -292,7 +292,6 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
                 setWallets([]);
                 return;
             }
-            // Create reverse map: shortkey -> WalletType
             const allWallets = getAllWalletTypes();
             const shortKeyToWalletType = {};
             allWallets.forEach((wallet) => {
@@ -302,7 +301,6 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
                 shortKeyToWalletType[shortKey] = wallet;
                 shortKeyToWalletType[wallet.toUpperCase()] = wallet;
             });
-            // Match user wallet types against registered wallets
             const filtered = [];
             userWalletTypes.forEach((userWalletType) => {
                 const shortKey = userWalletType.shortkey
@@ -332,7 +330,7 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
     const handleWalletClick = (wallet) => {
         onWalletSelect?.(wallet);
     };
-    // Get wallet logo from existing asset paths
+    // Resolve wallet logo from existing assets
     const getWalletLogo = (wallet) => {
         let logoPath = '';
         switch (wallet) {
@@ -365,13 +363,84 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
         }
         return resolveAssetUrl(logoPath);
     };
-    // Get wallet name from existing registry
+    // Get wallet display name from existing registry
     const getWalletName = (wallet) => {
         const config = getWalletConfig(wallet);
         return config.name || wallet;
     };
     return (React.createElement(ModalContainer, null,
-        React.createElement("div", { style: {
+        React.createElement("style", null, `
+          @keyframes walletModalOpen {
+            from {
+              opacity: 0;
+              transform: scale(0.8);
+            }
+
+            to {
+              opacity: 1;
+              transform: scale(1);
+            }
+          }
+
+          @keyframes walletOverlayOpen {
+            from {
+              opacity: 0;
+            }
+
+            to {
+              opacity: 1;
+            }
+          }
+
+          .wallet-selection-overlay {
+            animation: walletOverlayOpen 200ms ease-out both;
+          }
+
+          .wallet-selection-modal {
+            animation: walletModalOpen 250ms
+              cubic-bezier(0.16, 1, 0.3, 1) both;
+            transform-origin: center center;
+          }
+
+          .wallet-selection-list::-webkit-scrollbar {
+            width: 4px;
+          }
+
+          .wallet-selection-list::-webkit-scrollbar-track {
+            background: transparent;
+          }
+
+          .wallet-selection-list::-webkit-scrollbar-thumb {
+            background-color: #444444;
+            border-radius: 10px;
+          }
+
+          .wallet-selection-list::-webkit-scrollbar-thumb:hover {
+            background-color: #666666;
+          }
+
+          .wallet-selection-item:hover {
+            background-color: #2C2C2C !important;
+          }
+
+          .wallet-selection-back:hover {
+            color: #FFFFFF !important;
+          }
+
+          .wallet-selection-item:focus-visible,
+          .wallet-selection-back:focus-visible {
+            outline: 2px solid #888888;
+            outline-offset: -2px;
+          }
+
+          @media (prefers-reduced-motion: reduce) {
+            .wallet-selection-overlay,
+            .wallet-selection-modal {
+              animation: none !important;
+            }
+          }
+        `),
+        React.createElement("div", { className: "wallet-selection-overlay", style: {
                 position: 'fixed',
                 inset: 0,
                 backgroundColor: 'rgba(0, 0, 0, 0.5)',
@@ -382,7 +451,7 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
                 padding: '12px',
                 boxSizing: 'border-box',
             }, onClick: onClose },
-            React.createElement("div", { role: "dialog", "aria-modal": "true", "aria-labelledby": "wallet-modal-title", style: {
+            React.createElement("div", { className: "wallet-selection-modal", role: "dialog", "aria-modal": "true", "aria-labelledby": "wallet-modal-title", style: {
                     display: 'flex',
                     flexDirection: 'column',
                     backgroundColor: '#131313',
@@ -396,6 +465,7 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
                     boxSizing: 'border-box',
                     color: '#FFFFFF',
                     fontFamily: 'inherit',
+                    transformOrigin: 'center center',
                 }, onClick: (e) => e.stopPropagation() },
                 React.createElement("div", { style: {
                         position: 'relative',
@@ -406,7 +476,7 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
                         marginBottom: '12px',
                         flexShrink: 0,
                     } },
-                    React.createElement("button", { type: "button", onClick: onClose, "aria-label": "Close wallet selection", style: {
+                    React.createElement("button", { type: "button", className: "wallet-selection-back", onClick: onClose, "aria-label": "Close wallet selection", style: {
                             position: 'absolute',
                             left: 0,
                             top: 0,
@@ -420,11 +490,7 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
                             padding: 0,
                             color: '#9B9B9B',
                             cursor: 'pointer',
-                            transition: 'color 0.15s ease',
-                        }, onMouseEnter: (e) => {
-                            e.currentTarget.style.color = '#FFFFFF';
-                        }, onMouseLeave: (e) => {
-                            e.currentTarget.style.color = '#9B9B9B';
+                            transition: 'color 150ms ease',
                         } },
                         React.createElement("svg", { width: "20", height: "20", viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true" },
                             React.createElement("path", { d: "M19 12H5" }),
@@ -447,28 +513,27 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
                         padding: '24px 12px',
                         fontSize: '14px',
                         color: '#9B9B9B',
-                    } }, "No wallets available for this user.")) : (React.createElement("div", { style: {
+                    } }, "No wallets available for this user.")) : (React.createElement("div", { className: "wallet-selection-list", style: {
                         display: 'flex',
                         flexDirection: 'column',
                         gap: '2px',
-                        // Maximum 4 visible wallet rows
+                        // Maximum four visible wallet rows
                         // (62px * 4) + (2px * 3) = 254px
                         maxHeight: '254px',
                         minHeight: 0,
-                        // Scroll when content exceeds available height
+                        // Vertical scrolling
                         overflowY: 'auto',
                         overflowX: 'hidden',
-                        // Scrollbar styling
                         scrollbarWidth: 'thin',
                         scrollbarColor: '#444444 transparent',
                         overscrollBehavior: 'contain',
-                    } }, wallets.map((wallet) => (React.createElement("button", { key: wallet, type: "button", onClick: () => handleWalletClick(wallet), style: {
+                    } }, wallets.map((wallet) => (React.createElement("button", { key: wallet, type: "button", className: "wallet-selection-item", onClick: () => handleWalletClick(wallet), style: {
                         display: 'flex',
                         flexDirection: 'row',
                         alignItems: 'center',
                         justifyContent: 'flex-start',
                         gap: '12px',
-                        // Fixed wallet row dimensions
+                        // Wallet row dimensions
                         height: '62px',
                         minHeight: '62px',
                         flexShrink: 0,
@@ -482,13 +547,7 @@ const WalletSelectionModal = ({ isOpen = false, onWalletSelect, onClose, userId,
                         cursor: 'pointer',
                         textAlign: 'left',
                         fontFamily: 'inherit',
-                        transition: 'background-color 0.15s ease',
-                    }, onMouseEnter: (e) => {
-                        e.currentTarget.style.backgroundColor =
-                            '#2C2C2C';
-                    }, onMouseLeave: (e) => {
-                        e.currentTarget.style.backgroundColor =
-                            '#202020';
+                        transition: 'background-color 150ms ease',
                     } },
                     React.createElement("img", { src: getWalletLogo(wallet), alt: `${getWalletName(wallet)} logo`, width: 32, height: 32, draggable: false, style: {
                             display: 'block',
