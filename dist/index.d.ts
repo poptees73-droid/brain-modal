@@ -3,6 +3,8 @@ import React from 'react';
 interface ConnectWalletButtonProps {
     className?: string;
     userId?: string;
+    onRainbowConnect?: () => void;
+    onWalletConnect?: () => void;
 }
 declare const ConnectWalletButton: React.FC<ConnectWalletButtonProps>;
 
@@ -42,15 +44,10 @@ interface ShowMacModalPayload {
     timing?: number;
 }
 
-type ConnectionStatus = 'idle' | 'connecting' | 'connected' | 'error';
 interface WalletSelectionModalProps extends WalletConnectModalProps {
     userId?: string;
-    installedWalletTypes?: WalletType[];
     onRainbowConnect?: () => void;
     onWalletConnect?: () => void;
-    connectionStatus?: ConnectionStatus;
-    connectionError?: string;
-    onCancelConnection?: () => void;
 }
 declare const WalletSelectionModal: React.FC<WalletSelectionModalProps>;
 
