@@ -289,9 +289,11 @@ function getWalletLogo(wallet) {
 const getWalletName = (wallet) => getWalletConfig(wallet).name || wallet;
 const modalStyles = `
 @keyframes ddokOpen { from { opacity:0; transform:scale(.8); } to { opacity:1; transform:scale(1); } }
+@keyframes ddokRise { from { opacity:0; transform:translateY(calc(50vh + 50%)); } to { opacity:1; transform:translateY(0); } }
 @keyframes ddokFade { from { opacity:0; } to { opacity:1; } }
 .ddok-overlay { position:fixed; inset:0; z-index:1000; display:flex; align-items:center; justify-content:center; padding:12px; box-sizing:border-box; background:rgba(0,0,0,.6); backdrop-filter:blur(4px); animation:ddokFade 200ms ease-out both; }
 .ddok-modal { width:100%; max-width:370px; max-height:90vh; box-sizing:border-box; display:flex; flex-direction:column; background:#1A1B1F; color:#fff; border:1px solid #303136; border-radius:24px; overflow:hidden; font-family:inherit; box-shadow:0 16px 48px #0005; transform-origin:center; animation:ddokOpen 250ms cubic-bezier(.16,1,.3,1) both; }
+.wallet-connect-modal-container .ddok-modal.ddok-rise { animation:ddokRise 450ms cubic-bezier(.22,1,.36,1) both !important; }
 .ddok-header { position:relative; min-height:60px; flex-shrink:0; display:flex; align-items:center; justify-content:center; padding:16px 48px; box-sizing:border-box; }
 .ddok-title { margin:0; color:#fff; font-size:16px; font-weight:700; line-height:24px; text-align:center; }
 .ddok-close,.ddok-back { position:absolute; top:16px; width:28px; height:28px; padding:0; display:flex; align-items:center; justify-content:center; border:0; border-radius:50%; cursor:pointer; font:20px/1 inherit; }
@@ -308,13 +310,60 @@ const modalStyles = `
 .ddok-item:hover { background:#292a2e; }
 .ddok-item:disabled { opacity:.5; cursor:not-allowed; }
 .ddok-item img { width:32px; height:32px; object-fit:contain; border-radius:8px; flex-shrink:0; }
+.wallet-connect-modal-container .ddok-logo { width:32px !important; height:32px !important; border-radius:8px; overflow:hidden; flex-shrink:0; display:flex !important; }
+.wallet-connect-modal-container .ddok-logo img,.wallet-connect-modal-container .ddok-logo svg { width:32px !important; height:32px !important; max-width:none !important; display:block !important; }
 .ddok-item span { min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 .ddok-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:20px 24px; border-top:1px solid #303136; flex-shrink:0; color:#999; font-size:14px; font-weight:600; }
 .ddok-footer a { color:#8182f4; text-decoration:none; white-space:nowrap; }
 .ddok-message { color:#aaa; font-size:14px; padding:16px 8px; margin:0; }
 .ddok-modal button:focus-visible,.ddok-modal a:focus-visible { outline:2px solid #8182f4; outline-offset:-2px; }
-@media(prefers-reduced-motion:reduce) { .ddok-modal,.ddok-overlay { animation:none; } }
+@media(prefers-reduced-motion:reduce) { .ddok-modal,.ddok-overlay,.wallet-connect-modal-container .ddok-modal.ddok-rise { animation:none !important; } }
 `;
+const RainbowLogo = () => (React.createElement("svg", { width: "32", height: "32", viewBox: "0 0 120 120", fill: "none", xmlns: "http://www.w3.org/2000/svg", "aria-hidden": "true" },
+    React.createElement("rect", { width: "120", height: "120", fill: "url(#rainbow-bg)" }),
+    React.createElement("path", { d: "M20 38H26C56.9279 38 82 63.0721 82 94V100H94C97.3137 100 100 97.3137 100 94C100 53.1309 66.8691 20 26 20C22.6863 20 20 22.6863 20 26V38Z", fill: "url(#rainbow-arc-1)" }),
+    React.createElement("path", { d: "M84 94H100C100 97.3137 97.3137 100 94 100H84V94Z", fill: "url(#rainbow-cap-1)" }),
+    React.createElement("path", { d: "M26 20L26 36H20L20 26C20 22.6863 22.6863 20 26 20Z", fill: "url(#rainbow-cap-2)" }),
+    React.createElement("path", { d: "M20 36H26C58.0325 36 84 61.9675 84 94V100H66V94C66 71.9086 48.0914 54 26 54H20V36Z", fill: "url(#rainbow-arc-2)" }),
+    React.createElement("path", { d: "M68 94H84V100H68V94Z", fill: "url(#rainbow-cap-3)" }),
+    React.createElement("path", { d: "M20 52L20 36L26 36L26 52H20Z", fill: "url(#rainbow-cap-4)" }),
+    React.createElement("path", { d: "M20 62C20 65.3137 22.6863 68 26 68C40.3594 68 52 79.6406 52 94C52 97.3137 54.6863 100 58 100H68V94C68 70.804 49.196 52 26 52H20V62Z", fill: "url(#rainbow-arc-3)" }),
+    React.createElement("path", { d: "M52 94H68V100H58C54.6863 100 52 97.3137 52 94Z", fill: "url(#rainbow-cap-5)" }),
+    React.createElement("path", { d: "M26 68C22.6863 68 20 65.3137 20 62L20 52L26 52L26 68Z", fill: "url(#rainbow-cap-6)" }),
+    React.createElement("defs", null,
+        React.createElement("linearGradient", { id: "rainbow-bg", x1: "60", y1: "0", x2: "60", y2: "120", gradientUnits: "userSpaceOnUse" },
+            React.createElement("stop", { stopColor: "#174299" }),
+            React.createElement("stop", { offset: "1", stopColor: "#001E59" })),
+        React.createElement("radialGradient", { id: "rainbow-arc-1", cx: "0", cy: "0", r: "1", gradientUnits: "userSpaceOnUse", gradientTransform: "translate(26 94) rotate(-90) scale(74)" },
+            React.createElement("stop", { offset: "0.770277", stopColor: "#FF4000" }),
+            React.createElement("stop", { offset: "1", stopColor: "#8754C9" })),
+        React.createElement("linearGradient", { id: "rainbow-cap-1", x1: "83", y1: "97", x2: "100", y2: "97", gradientUnits: "userSpaceOnUse" },
+            React.createElement("stop", { stopColor: "#FF4000" }),
+            React.createElement("stop", { offset: "1", stopColor: "#8754C9" })),
+        React.createElement("linearGradient", { id: "rainbow-cap-2", x1: "23", y1: "20", x2: "23", y2: "37", gradientUnits: "userSpaceOnUse" },
+            React.createElement("stop", { stopColor: "#8754C9" }),
+            React.createElement("stop", { offset: "1", stopColor: "#FF4000" })),
+        React.createElement("radialGradient", { id: "rainbow-arc-2", cx: "0", cy: "0", r: "1", gradientUnits: "userSpaceOnUse", gradientTransform: "translate(26 94) rotate(-90) scale(58)" },
+            React.createElement("stop", { offset: "0.723929", stopColor: "#FFF700" }),
+            React.createElement("stop", { offset: "1", stopColor: "#FF9901" })),
+        React.createElement("linearGradient", { id: "rainbow-cap-3", x1: "68", y1: "97", x2: "84", y2: "97", gradientUnits: "userSpaceOnUse" },
+            React.createElement("stop", { stopColor: "#FFF700" }),
+            React.createElement("stop", { offset: "1", stopColor: "#FF9901" })),
+        React.createElement("linearGradient", { id: "rainbow-cap-4", x1: "23", y1: "52", x2: "23", y2: "36", gradientUnits: "userSpaceOnUse" },
+            React.createElement("stop", { stopColor: "#FFF700" }),
+            React.createElement("stop", { offset: "1", stopColor: "#FF9901" })),
+        React.createElement("radialGradient", { id: "rainbow-arc-3", cx: "0", cy: "0", r: "1", gradientUnits: "userSpaceOnUse", gradientTransform: "translate(26 94) rotate(-90) scale(42)" },
+            React.createElement("stop", { offset: "0.59513", stopColor: "#00AAFF" }),
+            React.createElement("stop", { offset: "1", stopColor: "#01DA40" })),
+        React.createElement("radialGradient", { id: "rainbow-cap-5", cx: "0", cy: "0", r: "1", gradientUnits: "userSpaceOnUse", gradientTransform: "translate(51 97) scale(17 45.3333)" },
+            React.createElement("stop", { stopColor: "#00AAFF" }),
+            React.createElement("stop", { offset: "1", stopColor: "#01DA40" })),
+        React.createElement("radialGradient", { id: "rainbow-cap-6", cx: "0", cy: "0", r: "1", gradientUnits: "userSpaceOnUse", gradientTransform: "translate(23 69) rotate(-90) scale(17 322.37)" },
+            React.createElement("stop", { stopColor: "#00AAFF" }),
+            React.createElement("stop", { offset: "1", stopColor: "#01DA40" })))));
+const WalletConnectLogo = () => (React.createElement("svg", { width: "32", height: "32", viewBox: "0 0 28 28", fill: "none", xmlns: "http://www.w3.org/2000/svg", "aria-hidden": "true" },
+    React.createElement("rect", { width: "28", height: "28", fill: "#3B99FC" }),
+    React.createElement("path", { d: "M8.38969 10.3739C11.4882 7.27538 16.5118 7.27538 19.6103 10.3739L19.9832 10.7468C20.1382 10.9017 20.1382 11.1529 19.9832 11.3078L18.7076 12.5835C18.6301 12.6609 18.5045 12.6609 18.4271 12.5835L17.9139 12.0703C15.7523 9.9087 12.2477 9.9087 10.0861 12.0703L9.53655 12.6198C9.45909 12.6973 9.3335 12.6973 9.25604 12.6198L7.98039 11.3442C7.82547 11.1893 7.82547 10.9381 7.98039 10.7832L8.38969 10.3739ZM22.2485 13.012L23.3838 14.1474C23.5387 14.3023 23.5387 14.5535 23.3838 14.7084L18.2645 19.8277C18.1096 19.9827 17.8584 19.9827 17.7035 19.8277C17.7035 19.8277 17.7035 19.8277 17.7035 19.8277L14.0702 16.1944C14.0314 16.1557 13.9686 16.1557 13.9299 16.1944C13.9299 16.1944 13.9299 16.1944 13.9299 16.1944L10.2966 19.8277C10.1417 19.9827 9.89053 19.9827 9.73561 19.8278C9.7356 19.8278 9.7356 19.8277 9.7356 19.8277L4.61619 14.7083C4.46127 14.5534 4.46127 14.3022 4.61619 14.1473L5.75152 13.012C5.90645 12.857 6.15763 12.857 6.31255 13.012L9.94595 16.6454C9.98468 16.6841 10.0475 16.6841 10.0862 16.6454C10.0862 16.6454 10.0862 16.6454 10.0862 16.6454L13.7194 13.012C13.8743 12.857 14.1255 12.857 14.2805 13.012C14.2805 13.012 14.2805 13.012 14.2805 13.012L17.9139 16.6454C17.9526 16.6841 18.0154 16.6841 18.0541 16.6454L21.6874 13.012C21.8424 12.8571 22.0936 12.8571 22.2485 13.012Z", fill: "white" })));
 const WalletSelectionModal = ({ isOpen = false, userId, onWalletSelect, onClose, onRainbowConnect, onWalletConnect, }) => {
     const [wallets, setWallets] = React.useState([]);
     const [loading, setLoading] = React.useState(false);
@@ -365,23 +414,23 @@ const WalletSelectionModal = ({ isOpen = false, userId, onWalletSelect, onClose,
     if (!isOpen)
         return null;
     const row = (id, name, icon, action) => React.createElement("button", { key: id, type: "button", className: "ddok-item", disabled: !action, onClick: action, title: !action ? 'Connector not configured' : undefined },
-        icon ? React.createElement("img", { src: icon, alt: "", width: 32, height: 32, draggable: false }) : React.createElement("span", { "aria-hidden": "true", style: { width: 32, textAlign: "center", flexShrink: 0 } }, "\u25C7"),
+        React.createElement("div", { className: "ddok-logo" }, icon),
         React.createElement("span", null, name));
     return React.createElement(ModalContainer, null,
         React.createElement("style", null, modalStyles),
         React.createElement("div", { className: "ddok-overlay", onClick: onClose },
-            React.createElement("div", { className: "ddok-modal", role: "dialog", "aria-modal": "true", "aria-label": "Connect a Wallet", onClick: e => e.stopPropagation() },
+            React.createElement("div", { className: "ddok-modal ddok-rise", role: "dialog", "aria-modal": "true", "aria-label": "Connect a Wallet", onClick: e => e.stopPropagation() },
                 React.createElement("header", { className: "ddok-header" },
                     React.createElement("h2", { className: "ddok-title" }, "Connect a Wallet"),
                     React.createElement("button", { type: "button", className: "ddok-close", "aria-label": "Close", onClick: onClose }, "\u00D7")),
                 React.createElement("div", { className: "ddok-content" },
                     React.createElement("h3", { className: "ddok-section-title ddok-installed-title" }, "Configured wallets"),
-                    React.createElement("div", { className: "ddok-list" }, loading ? React.createElement("p", { className: "ddok-message", role: "status" }, "Loading wallet options...") : wallets.length ? wallets.map(w => row(w, getWalletName(w), getWalletLogo(w), onWalletSelect ? () => onWalletSelect(w) : undefined)) : React.createElement("p", { className: "ddok-message" }, "No configured wallets available.")),
+                    React.createElement("div", { className: "ddok-list" }, loading ? React.createElement("p", { className: "ddok-message", role: "status" }, "Loading wallet options...") : wallets.length ? wallets.map(w => row(w, getWalletName(w), React.createElement("img", { src: getWalletLogo(w), alt: "", width: 32, height: 32, draggable: false }), onWalletSelect ? () => onWalletSelect(w) : undefined)) : React.createElement("p", { className: "ddok-message" }, "No configured wallets available.")),
                     React.createElement("h3", { className: "ddok-section-title" }, "Available wallets"),
-                    row('rainbow', 'Rainbow', '', onRainbowConnect),
-                    row('walletconnect', 'WalletConnect', '', onWalletConnect)),
+                    row('rainbow', 'Rainbow', React.createElement(RainbowLogo, null), onRainbowConnect),
+                    row('walletconnect', 'WalletConnect', React.createElement(WalletConnectLogo, null), onWalletConnect)),
                 React.createElement("footer", { className: "ddok-footer" },
-                    React.createElement("span", null, "New to Ethereum wallets?"),
+                    React.createElement("span", null, "New to Crypto wallets?"),
                     React.createElement("a", { href: "https://ethereum.org/en/wallets/", target: "_blank", rel: "noopener noreferrer" }, "Learn More")))));
 };
 
@@ -406,7 +455,8 @@ const WalletConnectionModal = ({ isOpen, wallet, onBack, onClose, pending }) => 
       .ddok-continue { background:#8182f4; color:#fff; border:0; border-radius:12px; padding:12px 24px; margin-top:24px; font:inherit; font-size:14px; font-weight:700; cursor:pointer; }
       .ddok-continue:hover { background:#7071e8; }
       @keyframes ddokSpin { to { transform:rotate(360deg); } }
-      .ddok-spinner { width:22px; height:22px; border:3px solid #444; border-top-color:#aaa; border-radius:50%; margin-top:16px; animation:ddokSpin .8s linear infinite; }
+      .wallet-connect-modal-container .ddok-spinner { width:21px !important; height:21px !important; max-width:none !important; margin-top:16px; color:#fff; display:block !important; animation:ddokSpin 1s linear infinite !important; }
+      .wallet-connect-modal-container .ddok-spinner-gradient { width:21px !important; height:21px !important; display:block !important; background:conic-gradient(from 90deg, rgba(255,255,255,0) 0deg, currentColor 360deg) !important; }
       @media(prefers-reduced-motion:reduce) { .ddok-spinner { animation:none; } }
     `),
         React.createElement("div", { className: "ddok-overlay", onClick: onClose },
@@ -418,7 +468,12 @@ const WalletConnectionModal = ({ isOpen, wallet, onBack, onClose, pending }) => 
                     React.createElement("img", { src: getWalletLogo(wallet), alt: "", width: 44, height: 44 }),
                     React.createElement("h3", null, pending ? `Opening ${name}...` : name),
                     React.createElement("p", null, pending ? 'Confirm connection in your official wallet.' : 'No connection request is pending.'),
-                    pending && React.createElement("div", { className: "ddok-spinner", role: "status", "aria-label": "Waiting for wallet" })))));
+                    pending && React.createElement("svg", { className: "ddok-spinner", fill: "none", height: "21", viewBox: "0 0 21 21", width: "21", role: "status", "aria-label": "Waiting for wallet", xmlns: "http://www.w3.org/2000/svg" },
+                        React.createElement("title", null, "Loading"),
+                        React.createElement("clipPath", { id: "ddok-spinner-clip" },
+                            React.createElement("path", { d: "M10.5 3C6.35786 3 3 6.35786 3 10.5C3 14.6421 6.35786 18 10.5 18C11.3284 18 12 18.6716 12 19.5C12 20.3284 11.3284 21 10.5 21C4.70101 21 0 16.299 0 10.5C0 4.70101 4.70101 0 10.5 0C16.299 0 21 4.70101 21 10.5C21 11.3284 20.3284 12 19.5 12C18.6716 12 18 11.3284 18 10.5C18 6.35786 14.6421 3 10.5 3Z" })),
+                        React.createElement("foreignObject", { clipPath: "url(#ddok-spinner-clip)", height: "21", width: "21", x: "0", y: "0" },
+                            React.createElement("div", { className: "ddok-spinner-gradient" })))))));
 };
 
 /**
