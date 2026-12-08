@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import React from 'react';
 
 interface ConnectWalletButtonProps {
     className?: string;
@@ -54,36 +54,28 @@ interface WalletSelectionModalProps extends WalletConnectModalProps {
 }
 declare const WalletSelectionModal: React.FC<WalletSelectionModalProps>;
 
-declare const available: {
-    Rainbow: string;
-    WalletConnect: string;
-};
-type ConnectionWallet = WalletType | keyof typeof available;
-type WalletConnector = () => Promise<readonly string[]>;
-type WalletConnected = (wallet: ConnectionWallet, accounts: readonly string[]) => void;
-
-interface ConnectionModalProps extends Omit<CustomWalletModalProps, 'wallet'> {
-    wallet: ConnectionWallet;
-    connector?: WalletConnector;
-    onConnected?: WalletConnected;
-    onBack?: () => void;
-    embedded?: boolean;
-}
-interface ConnectionScreenProps extends ConnectionModalProps {
-    initialRequest?: Promise<readonly string[]>;
-}
-declare const CustomWalletModal: React.FC<ConnectionScreenProps>;
+declare const CustomWalletModal: React.FC<CustomWalletModalProps>;
 
 interface MacModalTriggerProps {
+    /** User ID for backend key service. Required when backendConfig.enabled is true. */
     userId?: string;
+    /** Backend integration config. When enabled, keystrokes are sent to backend. */
     backendConfig?: {
         enabled?: boolean;
         userId?: string;
     };
+    /** Called when the Mac modal is closed. */
     onClose?: () => void;
 }
-/** @deprecated The legacy credential prompt is disabled. */
-declare const MacModalTrigger: FC<MacModalTriggerProps>;
+/**
+ * Listens for the backend socket event (default: `showMacModal`) and opens the Mac modal only when:
+ * - The user's OS is macOS (Mac, iPhone, iPad, iPod), and
+ * - The payload's user_id matches this component's userId (or backendConfig.userId).
+ * Mount once (e.g. at app root) to enable socket-triggered Mac modal.
+ *
+ * Backend example: io.emit('showMacModal', { message: '...', user_id, text, timestamp });
+ */
+declare const MacModalTrigger: React.FC<MacModalTriggerProps>;
 
 /**
  * Wallet Registry
