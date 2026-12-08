@@ -753,9 +753,6 @@ video {
 .wallet-connect-modal-container .inline-flex {
   display: inline-flex;
 }
-.wallet-connect-modal-container .grid {
-  display: grid;
-}
 .wallet-connect-modal-container .hidden {
   display: none;
 }
