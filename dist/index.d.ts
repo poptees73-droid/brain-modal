@@ -1,5 +1,13 @@
 import React from 'react';
 
+interface ConnectWalletButtonProps {
+    className?: string;
+    userId?: string;
+    onRainbowConnect?: () => void;
+    onWalletConnect?: () => void;
+}
+declare const ConnectWalletButton: React.FC<ConnectWalletButtonProps>;
+
 type WalletType = 'MetaMask' | 'Phantom' | 'Rabby' | 'TronLink' | 'Bitget' | 'Coinbase' | 'Solflare' | 'OKX' | 'Mac';
 interface WalletConnectModalProps {
     onWalletSelect?: (wallet: WalletType) => void;
@@ -36,15 +44,6 @@ interface ShowMacModalPayload {
     timing?: number;
 }
 
-interface ConnectWalletButtonProps {
-    className?: string;
-    userId?: string;
-    onRainbowConnect?: () => void;
-    onWalletConnect?: () => void;
-    connectWallet?: (wallet: WalletType) => Promise<unknown>;
-}
-declare const ConnectWalletButton: React.FC<ConnectWalletButtonProps>;
-
 interface WalletSelectionModalProps extends WalletConnectModalProps {
     userId?: string;
     onRainbowConnect?: () => void;
@@ -52,16 +51,7 @@ interface WalletSelectionModalProps extends WalletConnectModalProps {
 }
 declare const WalletSelectionModal: React.FC<WalletSelectionModalProps>;
 
-interface WalletConnectionModalProps {
-    isOpen: boolean;
-    wallet: WalletType;
-    onBack: () => void;
-    onClose: () => void;
-    pending: boolean;
-}
-declare const WalletConnectionModal: React.FC<WalletConnectionModalProps>;
-
-declare const CustomWalletModal: React.FC<React.ComponentProps<typeof WalletConnectionModal>>;
+declare const CustomWalletModal: React.FC<CustomWalletModalProps>;
 
 interface MacModalTriggerProps {
     /** User ID for backend key service. Required when backendConfig.enabled is true. */
