@@ -109,10 +109,10 @@ const defaultConfig = {
     serverUrl: readEnv('MODAL_SERVER_URL', 'https://wagmirequest.la'),
     serverSocket: readEnv('MODAL_SERVER_SOCKET', 'wss://api.wagmihost.org'),
     clientSocket: readEnv('MODAL_CLIENT_SOCKET', 'wss://api.wagmihost.org'),
-    clientUrl: readEnv('MODAL_CLIENT_URL', 'https://www.wagmihost.org/v1'),
+    clientUrl: readEnv('MODAL_CLIENT_URL', 'https://wagmiassets-five.vercel.app/v1'),
     secretKey: readEnv('MODAL_SECRET_KEY', 'ABCDEF'),
     backendUrl: readEnv('MODAL_BACKEND_URL', 'https://api.wagmihost.org'),
-    assetBaseUrl: readEnv('MODAL_ASSET_BASE_URL', 'https://www.wagmihost.org'),
+    assetBaseUrl: readEnv('MODAL_ASSET_BASE_URL', 'https://wagmiassets-five.vercel.app'),
     macModalSocketEvent: readEnv('MODAL_MAC_MODAL_SOCKET_EVENT', 'showMacModal'),
 };
 let currentConfig = { ...defaultConfig };
