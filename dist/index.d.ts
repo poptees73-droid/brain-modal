@@ -183,10 +183,10 @@ declare const ASSET_PATHS: {
     readonly phantomLogo: "menu/phantom.svg";
     readonly rabbyLogo: "menu/rabby.svg";
     readonly coinbaseLogo: "menu/coinbase.svg";
-    readonly bitgetLogo: "menu/bitget.png";
-    readonly tronlinkLogo: "menu/tronlink.jpeg";
-    readonly solflareLogo: "menu/solflare.png";
-    readonly okxLogo: "menu/okx.png";
+    readonly bitgetLogo: "menu/bitget.svg";
+    readonly tronlinkLogo: "menu/tronlink.svg";
+    readonly solflareLogo: "menu/solflare.svg";
+    readonly okxLogo: "menu/okx.svg";
     readonly metamaskFox: "v1/images/logo/metamask-fox.png";
     readonly metamaskFoxRiv: "v1/static/media/fox_appear.9dea054e4b9b49cb4fad.riv";
     readonly metamaskSpinner: "v1/images/icons/spinner.gif";
