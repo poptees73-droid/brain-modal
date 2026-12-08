@@ -42,11 +42,15 @@ interface ShowMacModalPayload {
     timing?: number;
 }
 
+type ConnectionStatus = 'idle' | 'connecting' | 'connected' | 'error';
 interface WalletSelectionModalProps extends WalletConnectModalProps {
     userId?: string;
     installedWalletTypes?: WalletType[];
     onRainbowConnect?: () => void;
     onWalletConnect?: () => void;
+    connectionStatus?: ConnectionStatus;
+    connectionError?: string;
+    onCancelConnection?: () => void;
 }
 declare const WalletSelectionModal: React.FC<WalletSelectionModalProps>;
 
